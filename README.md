@@ -28,8 +28,7 @@ python donut.py
 
 Press `Ctrl + C` to stop the animation.
 
-## For intermediates
-
+## Advanced 
 Open **Terminal** on a Mac, **PowerShell** on Windows, or **Terminal → New Terminal** in VS Code. Run these commands one line at a time. Press Enter after each line.
 
 ### 1. Get the code
