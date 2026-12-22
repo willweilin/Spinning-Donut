@@ -1,16 +1,11 @@
 # Spinning Donut
 
 A 3D donut drawn entirely with text. [donut.py](donut.py) builds a ring from circles, turns it around two axes and chooses a character for each patch of light and shadow. It runs in a terminal with Python and uses only the standard library.
-
-## Run it
-
-Open **Terminal** on a Mac, **PowerShell** on Windows, or **Terminal → New Terminal** in VS Code. Run these commands one line at a time. Press Enter after each line.
-
 ### For beginners
 
-If you're unfamiliar with terminal commands, you can clone the repository directly through VS Code.
+Clone the repository directly through VS Code.
 
-1. Select **Git: Clone Git Repository**.
+1. Select **Clone Git Repository**.
 2. Paste the repository URL.
 ```
 https://github.com/willweilin/Spinning-Donut.git
@@ -18,7 +13,7 @@ https://github.com/willweilin/Spinning-Donut.git
 3. Choose where you want to save the project.
 4. Click **Open** when prompted.
 
-Once opened, navigate to **Terminal → New Terminal** and run:
+Once opened, navigate to **Terminal → New Terminal** or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>`</kbd>and run:
 
 ```bash
 python donut.py
@@ -26,7 +21,10 @@ python donut.py
 
 Press `Ctrl + C` to stop the animation.
 
-## Formal way 
+## For intermediates
+
+Open **Terminal** on a Mac, **PowerShell** on Windows, or **Terminal → New Terminal** in VS Code. Run these commands one line at a time. Press Enter after each line.
+
 ### 1. Get the code
 
 If you already have the project open in VS Code, skip to step 2. Otherwise, check that [Git](https://git-scm.com/downloads) is installed with `git --version`. Then run these commands from the folder where you want the project to live.
@@ -247,7 +245,7 @@ The light has no $x$ component, so the code ignores the first value with `_`. Wi
 Here is what happens at time $t=0$ in an **80-column, 24-row** terminal. Python numbers rows and columns from zero.
 
 1. The first point has $\theta=\phi=0$, so $P=(3,0,0)$ and $\mathbf n=(1,0,0)$. The initial rotation around $x$ leaves both unchanged.
-2. The scale is $0.8\times24=19.2$. The inverse depth is $1/6$. The point lands at column $\operatorname{int}(40+2\times19.2\times3/6)=59$ and row 12.
+2. The scale is $0.8\times24=19.2$. The inverse depth is $1/6$. The point lands at column $\lfloor40+2\times19.2\times3/6\rfloor=59$ and row 12.
 3. Its brightness is zero, so the program first writes `·`.
 4. A later point lands in that same cell with inverse depth about 0.1993. It is closer than the first point at 0.1667. Its brightness of about 0.288 selects index 3, replacing the dot with `~`.
 
