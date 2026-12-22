@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Spinning Donut</title>
+<style>
+  body { margin:0; background:#000; color:#fff; }
+  canvas { position:fixed; inset:0; margin:auto; width:min(98vw,80vh); width:min(98vw,80dvh); aspect-ratio:1; }
+  a { position:fixed; bottom:max(14px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); padding:12px; white-space:nowrap; font:14px system-ui,sans-serif; color:#bbb; text-decoration:none; }
+  a:hover,a:focus-visible { color:white; text-decoration:underline; text-underline-offset:4px; }
+  @media(max-height:500px){ canvas {bottom:44px;width:min(98vw,calc(100dvh - 52px))} a{bottom:0} }
+</style>
+</head>
+<body>
+<canvas width="1344" height="1344" role="img" aria-label="Spinning ASCII donut"></canvas>
+<a href="https://github.com/willweilin/Spinning-Donut">View on GitHub</a>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const shades = '.,-~:;=!*#$@';
+const points = [];
+for (let j = 0; j < 144; j++) {
+  const theta = 2*Math.PI*j/144, u = Math.cos(theta), v = Math.sin(theta);
+  for (let i = 0; i < 520; i++) {
+    const phi = 2*Math.PI*i/520, c = Math.cos(phi), s = Math.sin(phi);
+    points.push([(2+u)*c, v, (2+u)*s, u*c, v, u*s]);
+  }
+}
+const cols = 112, rows = 56;
+const pixels = new Array(cols*rows), depth = new Float32Array(cols*rows);
+ctx.font = '20px Menlo, Consolas, monospace';
+ctx.textBaseline = 'middle';
+ctx.fillStyle = '#fff';
+ctx.scale(12/ctx.measureText('0').width, 1);
+function draw(t) {
+  const A = 1 + 1.2*t, B = 0.6*t;
+  const ca = Math.cos(A), sa = Math.sin(A), cb = Math.cos(B), sb = Math.sin(B);
+  pixels.fill(' ');
+  depth.fill(0);
+  for (const [x,y,z,nx,ny,nz] of points) {
+    const tilt = y*ca-z*sa, d = 1/(6+y*sa+z*ca);
+    const col = Math.floor(56+92*(x*cb-tilt*sb)*d);
+    const row = Math.floor(28-46*(x*sb+tilt*cb)*d);
+    const k = row*cols+col;
+    if (d <= depth[k]) continue;
+    depth[k] = d;
+    const light = (nx*sb+(ny*ca-nz*sa)*cb-ny*sa-nz*ca)/Math.SQRT2;
+    pixels[k] = shades[Math.round(11*Math.max(0, light))];
+  }
+  ctx.clearRect(0,0,2688,1344);
+  for (let r = 0; r < rows; r++)
+    ctx.fillText(pixels.slice(r*cols,(r+1)*cols).join(''), 0, r*24+12);
+}
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let start, last = -Infinity;
+function tick(now) {
+  if (start === undefined) start = now;
+  if (now-last >= 1000/30-1) {
+    draw((now-start)/1000);
+    last = now;
+  }
+  if (!motion.matches) requestAnimationFrame(tick);
+}
+motion.addEventListener('change', () => { if (!motion.matches) requestAnimationFrame(tick); });
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
