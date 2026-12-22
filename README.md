@@ -3,7 +3,7 @@
 A 3D donut drawn entirely with text. [donut.py](donut.py) builds a ring from circles, turns it around two axes and chooses a character for each patch of light and shadow. It runs in a terminal with Python and uses only the standard library.
 
 See the demo [here](https://willweilin.github.io/Spinning-Donut/)
-Or open this URL in your browser
+ or open this URL in your browser.
 ```
 https://willweilin.github.io/Spinning-Donut/
 ```
